@@ -6,6 +6,9 @@
 
 **VR for Assassin's Creed II, Brotherhood and Revelations on PC**
 
+<img width="6170" height="2054" alt="AC2VR_screenshot_2026-11-16_17-11-22" src="https://github.com/user-attachments/assets/c864d653-36ee-4f75-b6cc-2a818c8b5f42" />
+
+
 Stereo 3D · head and position tracking · first person · in-headset settings panel · any OpenXR headset
 
 ![version](https://img.shields.io/badge/version-0.9.2-c0392b) ![games](https://img.shields.io/badge/games-AC%20II%20%7C%20Brotherhood%20%7C%20Revelations-222) ![xr](https://img.shields.io/badge/OpenXR-SteamVR%20%7C%20Pimax%20%7C%20Quest%20%7C%20VDXR%20%7C%20WMR-555)
