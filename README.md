@@ -103,24 +103,10 @@ Settings are saved in the config file next to the game exe (`ac2vr_config.txt`, 
 ---
 
 ## ❓ Problems?
-
-- **No picture in the headset:** start your VR software before the game, and make sure it is the active OpenXR runtime.
 - **Low fps or stutter:** lower **Display > Render resolution** (0.8 helps a lot), or set the frame limit to 60.
 - **Jumps, climbing or timed missions act up:** these games were built for 60 fps; set **Engine > Frame limit** to 60.
 - **Anything else:** the mod writes a log next to the game (`ac2vr.log`, `acbvr.log` or `acrvr.log`). Send it with your report. Every 10 seconds it records fps, frame times, hitches and what limits the frame rate.
 
----
-
-## 🏗️ Building
-
-Each game folder's `source` folder holds the full source. Build with MinGW-w64:
-
-- `scripts/build.sh` builds AC II, `GAME=acb scripts/build.sh` builds Brotherhood, `GAME=acr scripts/build.sh` builds Revelations.
-- `OPENXR_SDK=<OpenXR-SDK source> scripts/build_host.sh` builds `XrBridgeHost_smooth.exe`.
-
-Technical details are in `NOTES.md`, and the history is in `CHANGELOG.txt`.
-
----
 
 ## 🙏 Credits
 
