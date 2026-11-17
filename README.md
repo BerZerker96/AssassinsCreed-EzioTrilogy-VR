@@ -112,7 +112,7 @@ Settings are saved in the config file next to the game exe (`ac2vr_config.txt`, 
 
 | Who | What |
 |---|---|
-| **mark-mon** | Dragon Age II VR framework these mods are built on: XrBridge OpenXR host, vrkit VR panel, proxy loader |
+| **mark-mon** | VR framework these mods are built on: XrBridge OpenXR host, vrkit VR panel, proxy loader |
 | **Sergeanur** | EaglePatchAC2: draw distance, shadow and intro patches (MIT) |
 | **HenryPDT** | AC-Definitive: game structures, camera and player data, FPS unlock site, Brotherhood intro skip |
 | **Paul44** | AC II Cheat Engine table: player and camera pointer chains |
