@@ -154,7 +154,6 @@ Technical details are in `NOTES.md`, and the history is in `CHANGELOG.txt`.
 | Who | What |
 |---|---|
 | **mark-mon** | VR framework these mods are built on: XrBridge OpenXR host, vrkit VR panel, proxy loader |
-| **Sergeanur** | EaglePatchAC2: draw distance, shadow and intro patches (MIT) |
 | **HenryPDT** | AC-Definitive: game structures, camera and player data, FPS unlock site, Brotherhood intro skip |
 | **Paul44** | AC II Cheat Engine table: player and camera pointer chains |
 | **RototRobot** | Tomb Raider: Legend VR: head pose on the engine camera, culling research |
