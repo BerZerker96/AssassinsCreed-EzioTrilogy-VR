@@ -1,4 +1,3 @@
-<img width="6170" height="2054" alt="AC2VR_screenshot_2026-11-16_17-11-22" src="https://github.com/user-attachments/assets/02d0936e-b15d-4567-b5d3-e5e2b613c56d" />
 <img width="2376" height="1008" alt="acvr" src="https://github.com/user-attachments/assets/ac4ee188-d011-45dd-929d-cb35e20b0d66" />
 <div align="center">
 
