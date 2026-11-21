@@ -1,4 +1,4 @@
-
+<img width="6170" height="2054" alt="AC2VR_screenshot_2026-11-16_17-11-22" src="https://github.com/user-attachments/assets/02d0936e-b15d-4567-b5d3-e5e2b613c56d" />
 <img width="2376" height="1008" alt="acvr" src="https://github.com/user-attachments/assets/ac4ee188-d011-45dd-929d-cb35e20b0d66" />
 <div align="center">
 
@@ -11,6 +11,10 @@ Stereo 3D or true stereo · head and position tracking · first person · in-hea
 ![version](https://img.shields.io/badge/version-0.16.0-c0392b) ![games](https://img.shields.io/badge/games-AC%20II%20%7C%20Brotherhood%20%7C%20Revelations-222) ![xr](https://img.shields.io/badge/OpenXR-SteamVR%20%7C%20Pimax%20%7C%20Quest%20%7C%20VDXR%20%7C%20WMR-555)
 
 </div>
+
+
+<img width="6170" height="2054" alt="AC2VR_screenshot_2026-11-16_17-11-22" src="https://github.com/user-attachments/assets/b23d10a7-d41c-43fd-97be-ee533abd930f" />
+
 
 ---
 
