@@ -14,7 +14,6 @@ Stereo 3D or true stereo · head and position tracking · first person · in-hea
 
 <img width="6170" height="2054" alt="AC2VR_screenshot_2026-11-16_17-11-22" src="https://github.com/user-attachments/assets/b23d10a7-d41c-43fd-97be-ee533abd930f" />
 
-
 ---
 
 ## 📦 Install
@@ -53,10 +52,6 @@ Works with the Ubisoft Connect, Steam and retail versions: the mod finds the gam
 | `Delete` | – | Screenshot |
 | `F8` | – | Next VR mode (stereo 3D, true stereo, head-tracked mono, flat screen) |
 
-**Change any of them, or bind more** on the VR panel's last tab, **Hotkeys**. Each function can have a keyboard key or combination and a button or combination on any connected controller: Xbox-style pads (buttons, Guide, triggers, sticks) and any other controller, such as PlayStation, Nintendo or generic pads, wheels, flight sticks and pedals (buttons, hats, axes). PlayStation, Nintendo and other gamepads can also move around the panel (d-pad or stick, Cross / A to change, Circle / B to close, L1 / R1 for tabs). Select a row, press A, Enter or click it, then press what you want. To unbind a function, click the **X** in front of its binding, or press Left to select the X and then A or Enter; this clears both the keyboard and the controller binding. The panel's own hotkey has no X, so the panel can always be opened. More functions are listed there unbound: true stereo on / off, world scale, HUD size, horizon lock, headset smoothing and others. Use a two-button combination on the controller, such as `LB + D-pad up`, so the game doesn't also react; while you hold a bound combination, the game doesn't see those buttons, triggers or sticks. A button that is also part of a longer bound combination (LB alone and LB + Y) acts when you let it go, so pressing the combination never fires both. Keyboard hotkeys only work while the game's window is in front.
-
-**Mouse on the panel:** while the panel is open, the mouse works only the panel. Point at a row to select it, click to change it, click the left part of a value to lower it, right-click to reset to the default, scroll with the wheel, and click a tab to open it.
-
 The view also recentres by itself once, 30 seconds into gameplay.
 
 ---
@@ -76,8 +71,7 @@ The mod reads your headset's field of view and recommended resolution. It sets t
 **View > VR mode** has two kinds of stereo. You can switch while playing.
 
 - **Stereo 3D (alternate eye)**: the mod draws the eyes in turn (left, right, left, right), one per game frame. It's light on the GPU. Pick the method in **View > Stereo method** (table below).
-- **True stereo (both eyes per frame)**, the default: the mod draws every frame twice, once per eye, the way NVIDIA's 3D Vision driver did. Both eyes show the same moment, so there's no eye lag or shimmer on moving things. Shadows are shared by both eyes, while lighting, effects and the HUD are drawn per eye. It costs about twice the GPU work: lower **View > Render resolution** if the frame rate drops. It also needs more video memory: if the game runs short, true stereo turns itself off for that session and the mod switches back to Stereo 3D, so the game keeps running. The log says when this happens.
-
+- **True stereo (both eyes per frame)**, the default
 Stereo methods for **Stereo 3D (alternate eye)**:
 
 | Method | What it does |
@@ -101,10 +95,6 @@ No setting lowers the game's own fps: the mod paces the game to the headset's fu
 The in-between pictures are made by your VR software from the picture alone, so fast motion and the edges of the view can smear. If you don't like the look, pick another setting. If your VR software's smoothing is off, the mod notices after 15 seconds and switches to "Only when fps drops" for that session.
 
 ---
-
-
-**Installed in Program Files?** If the game folder is write-protected (disc or Ubisoft Connect installs), the mod keeps its log, config and screenshots in `%LOCALAPPDATA%\<game>VR` (for example `ACRVR`). Editing the config in the game folder still works: it is copied over when it is newer.
-## ✨ What you get
 
 - **Real 3D with head tracking.** Your head moves the game's own camera, so the game draws everything you look at, with no pop-in.
 - **Full field of view,** with a soft, blurred fill at the very edges and auto zoom in narrow cutscene shots.
