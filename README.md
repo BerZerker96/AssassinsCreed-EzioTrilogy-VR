@@ -158,7 +158,6 @@ Technical details are in `NOTES.md`, and the history is in `CHANGELOG.txt`.
 | **Paul44** | AC II Cheat Engine table: player and camera pointer chains |
 | **RototRobot** | Tomb Raider: Legend VR: head pose on the engine camera, culling research |
 | **junglejuz** | Batman Arkham VR mods: first-person camera placement and lean clamp idea |
-| **MonsterDeadWood** | Assassin's Creed (AC1) VR mod: the first-person pointer in engine as guide |
 | **praydog / UEVR** | The synchronized-sequential AER idea that started the same-tick work |
 | **ACR-3D-6DOF** | Confirmed the camera field of view in Revelations |
 | **Tsuda Kageyu** | MinHook (BSD 2-Clause) |
