@@ -27,17 +27,6 @@ Stereo 3D or true stereo · head and position tracking · first person · in-hea
    | `Assassins Creed Revelations` | `ACRSP.exe` |
 
 2. Start your VR software (SteamVR, Pimax Play, Virtual Desktop, Oculus …), then start the game. VR starts by itself.
-
-Works with the Ubisoft Connect, Steam and retail copies: the mod finds the game code it changes by its bytes, not by fixed addresses. The log names your exe's size, build date and store. To uninstall, delete the copied files.
-
-## ⚠️ Before playing or reporting
-
-- **Motion smoothing off** in your VR software (Oculus ASW, SteamVR Motion Smoothing, Virtual Desktop SSW). It halves the frame rate and warps motion.
-- **This mod alone.** No other mods, ReShade, ASI plugins or camera / FOV tools. The one exception is Auditore's Perspective (`AC2FirstPerson.asi`) for AC II.
-- **No OpenXR layers or FOV cropping** (OpenXR Toolkit, VectorXR, Oculus Debug Tool FOV-Tangent Multiplier).
-- **Check the log:** search it for **SMOKE TEST** (PASS = everything works, CHECK names what failed) and **SETUP** (fix every setup problem before reporting).
-- **Reports:** use **View > Make a report folder** and send that folder. Press **View > Mark an issue in the log** when you see a problem and give the USER MARK number.
-
 ---
 
 ## 🎮 Controls
@@ -86,25 +75,6 @@ Every function can be bound to another key or button on the panel's **Hotkeys** 
 Each option's help text shows its default. Settings are saved in `ac2vr_config.txt`, `acbvr_config.txt` or `acrvr_config.txt` next to the game exe; delete the file to get the defaults back.
 
 ---
-
-The panel is red in all three games, with each game's own tint, font and faint background motif (`panel_pattern = false` turns the motif off). `panel_theme = classic` in the config brings back the red look; `panel_accent = RRGGBB` sets your own colour; a `menu_font.ttf` next to the game exe sets your own font.
-
-## ❓ Problems
-
-- **No picture in the headset:** start your VR software before the game and make sure it is the active OpenXR runtime.
-- **The game crashes at start:** turn on **Advanced > Safe mode** (`safe_mode = true`). Engine patches stay off; VR still works.
-- **Low fps or judder:** lower **View > VR resolution** and press APPLY, or use **Stereo 3D**. In Revelations leave **Graphics > Max draw distance** off (the default there).
-- **Hitches on Intel 12th gen or newer:** `cpu_cores = auto` keeps the game on the P-cores. The default is `all` (Windows decides), which played smoother in the Revelations logs.
-- **Jumps, climbing or timed missions act up:** the games were built for 60 fps. Set the headset to 72, 80 or 90 Hz.
-- **Xbox controller on Bluetooth not recognised (Brotherhood, Revelations):** the mod fixes the games' check. Connect the controller before starting the game.
-- **Revelations shakes or flickers on Windows 10 / 11:** a known problem with the game itself. Rename `systemdetection.dll` in the game folder (to `systemdetection_0.dll`, say).
-
----
-
-## 🏗️ Building
-
-The `source` package holds the full source. Build with MinGW-w64: `scripts/build.sh` (AC II), `GAME=acb scripts/build.sh`, `GAME=acr scripts/build.sh`; `OPENXR_SDK=<OpenXR-SDK source> scripts/build_host.sh` builds the host. Details are in `NOTES.md`, history in `CHANGELOG.txt`.
-
 ## 🙏 Credits
 
 | Who | What |
