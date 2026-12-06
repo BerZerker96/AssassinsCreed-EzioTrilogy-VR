@@ -5,7 +5,7 @@
 
 **VR for Assassin's Creed II, Brotherhood and Revelations on PC**
 
-Stereo 3D or true stereo · head and position tracking · first person · in-headset settings panel · any OpenXR headset
+true stereo · head and position tracking · first person · in-headset settings panel · any OpenXR headset
 
 ![version](https://img.shields.io/badge/version-0.16.0-c0392b) ![games](https://img.shields.io/badge/games-AC%20II%20%7C%20Brotherhood%20%7C%20Revelations-222) ![xr](https://img.shields.io/badge/OpenXR-SteamVR%20%7C%20Pimax%20%7C%20Quest%20%7C%20VDXR%20%7C%20WMR-555)
 
@@ -53,7 +53,7 @@ Every function can be bound to another key or button on the panel's **Hotkeys** 
 ## 👀 VR modes (View > VR mode)
 
 - **True stereo** (default): both eyes drawn from their own camera every frame.
-- **Stereo 3D**: the eyes are drawn in turn, one per frame. About half the GPU work.
+- **Stereo 3D AER**: the eyes are drawn in turn, one per frame. About half the GPU work.
 - **Head-tracked screen** and **flat screen** for menus or comfort.
 
 ## ✨ What it does
