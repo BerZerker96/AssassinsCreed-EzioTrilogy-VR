@@ -28,17 +28,15 @@ Stereo 3D or true stereo · head and position tracking · first person · in-hea
 
 2. Start your VR software (SteamVR, Pimax Play, Virtual Desktop, Oculus …), then start the game. VR starts by itself.
 
-Works with the Ubisoft Connect, Steam and retail versions: the mod finds the game code it changes by its bytes, not by fixed addresses, so it does not depend on one exact exe. Tested with AC II 1.01, Revelations 1.03 and the Brotherhood exe most installs have; the log names your exe's size, build date and store. To uninstall, delete the copied files.
+Works with the Ubisoft Connect, Steam and retail copies: the mod finds the game code it changes by its bytes, not by fixed addresses. The log names your exe's size, build date and store. To uninstall, delete the copied files.
 
-### ⚠️ Read this before playing or reporting
+## ⚠️ Before playing or reporting
 
-- These rules hold for every mod on this VR framework. Setups that break them are not supported, and reports from them are answered with this list.
-- **Motion smoothing must be OFF.** Oculus ASW, SteamVR Motion Smoothing and Virtual Desktop SSW halve the frame rate and invent every other frame: motion warps and the world seems to change scale when you turn. Oculus: Ctrl + Numpad 1 while the game runs, or Oculus Debug Tool > ASW Off. SteamVR: per-app Motion Smoothing off. Virtual Desktop: SSW off. (The one exception is the mod's own **View > Headset smoothing** option, if you choose it there; the setup check then only notes it.)
-- **Use this mod alone, installed once.** No other mods for these games at the same time: AC2 Tweaker, Modern Fixes and other fixes, other VR mods, ASI loaders with other plugins, ReShade, camera / FOV tools. The mod already has these settings in its own panel. The one exception is Auditore's Perspective (`AC2FirstPerson.asi`) for AC II, which the mod supports.
-- **No OpenXR layers or FOV cropping.** OpenXR Toolkit, VectorXR and other API layers, and the Oculus Debug Tool FOV-Tangent Multiplier, change the field of view, resolution or frame rate the mod is given. Switch them off.
-- **Picture problems:** test at **View > Render resolution** 1.0 first.
-- **Reports:** both logs from the same run (`ac2vr.log` / `acbvr.log` / `acrvr.log` and the `.prev.log` of the run before; they are rewritten at every start), the mod version, your headset and VR software, and what you did when it went wrong. Easiest: **View > Make a report folder** copies all of it into one folder. Press **View > Mark an issue in the log** when you see the problem and give the USER MARK number.
-- **The setup check:** search the log for SETUP (problems are framed by ===== lines); the VR panel's status line shows "SETUP: n problems". Fix every SETUP problem before reporting.
+- **Motion smoothing off** in your VR software (Oculus ASW, SteamVR Motion Smoothing, Virtual Desktop SSW). It halves the frame rate and warps motion.
+- **This mod alone.** No other mods, ReShade, ASI plugins or camera / FOV tools. The one exception is Auditore's Perspective (`AC2FirstPerson.asi`) for AC II.
+- **No OpenXR layers or FOV cropping** (OpenXR Toolkit, VectorXR, Oculus Debug Tool FOV-Tangent Multiplier).
+- **Check the log:** search it for **SMOKE TEST** (PASS = everything works, CHECK names what failed) and **SETUP** (fix every setup problem before reporting).
+- **Reports:** use **View > Make a report folder** and send that folder. Press **View > Mark an issue in the log** when you see a problem and give the USER MARK number.
 
 ---
 
@@ -46,119 +44,77 @@ Works with the Ubisoft Connect, Steam and retail versions: the mod finds the gam
 
 | Keyboard | Gamepad | Action |
 |---|---|---|
-| `Insert` | hold `L3 + R3` (any pad) | Open / close the VR panel |
+| `Insert` | hold `L3 + R3` | Open / close the VR panel |
 | `Space` or `F9` | – | Recentre the view |
 | `End` | – | First person on / off |
 | `Delete` | – | Screenshot |
-| `F8` | – | Next VR mode (stereo 3D, true stereo, head-tracked mono, flat screen) |
+| `F8` | – | Next VR mode |
 
-The view also recentres by itself once, 30 seconds into gameplay.
-
----
-
-## 🥽 Your headset is set up automatically
-
-The mod reads your headset's field of view and recommended resolution. It sets the shape and resolution of the game's picture to match, so the picture fills your view at the sharpness your VR software asks for. If you change your VR software's resolution or supersampling setting, the mod follows it.
-
-- The first time you use a new headset, the mod measures it and saves the result. Everything is exact from the next launch.
-- The game's field of view is widened to your headset's, so nothing is cut off at the edges and nothing pops in as you turn your head.
-- Want it sharper? Raise **View > Render resolution** in the VR panel (for example 1.25). Want more fps? Lower it.
+Every function can be bound to another key or button on the panel's **Hotkeys** tab. The view also recentres by itself 30 seconds into gameplay.
 
 ---
 
-## 👀 Stereo methods
+## 🥽 Headset
 
-**View > VR mode** has two kinds of stereo. You can switch while playing.
+- The mod reads your headset's field of view and resolution and matches the game's picture to them. Nothing is cut off at the edges and nothing pops in as you turn your head.
+- **Sharper or faster:** set **View > VR resolution** and press **APPLY**. It changes while you play and is saved at once; **HEADSET DEFAULT** goes back to x1.00. **View > Sharpening** adds edge contrast at almost no cost.
+- If you change the resolution in your VR software while playing, the mod follows within 10 seconds.
+- If your VR software restarts or the headset sleeps, the game keeps running and VR comes back by itself.
 
-- **Stereo 3D (alternate eye)**: the mod draws the eyes in turn (left, right, left, right), one per game frame. It's light on the GPU. Pick the method in **View > Stereo method** (table below).
-- **True stereo (both eyes per frame)**, the default
-Stereo methods for **Stereo 3D (alternate eye)**:
+## 👀 VR modes (View > VR mode)
 
-| Method | What it does |
-|---|---|
-| **Same-tick AER (even clock)** | The default. Every frame moves the game forward by exactly the same step, so motion is even and the depth of moving things stays steady. |
-| **Alternate eye (AER)** | The game runs exactly as normal. |
-| **Same-tick classic (0.8.8)** | The older method: the second eye of each pair reuses the first eye's camera. |
+- **True stereo** (default): both eyes drawn from their own camera every frame.
+- **Stereo 3D**: the eyes are drawn in turn, one per frame. About half the GPU work.
+- **Head-tracked screen** and **flat screen** for menus or comfort.
 
-**More fps per eye:** use **True stereo**: each eye gets a new picture every frame, at the headset's full refresh if your PC keeps up.
+## ✨ What it does
 
-**Headset smoothing** (**View > Headset smoothing**, switch it while playing to compare) uses the smoothing in your VR software: Pimax Smart Smoothing, SteamVR Motion Smoothing, Meta ASW or Virtual Desktop SSW. **Turn it on there too.**
-
-| Setting | What happens |
-|---|---|
-| **Off** (default) | Never smooths. |
-| **Always** | The headset shows a new stereo picture at half its refresh rate and makes the picture in between. Each eye gets a picture at every refresh, instead of every second one. The game still runs at full speed. |
-| **Only when fps drops** | Every frame is real while the game keeps up with the headset. Smoothing takes over only when it can't. |
-
-No setting lowers the game's own fps: the mod paces the game to the headset's full refresh rate even while your VR software runs at half rate.
-
-The in-between pictures are made by your VR software from the picture alone, so fast motion and the edges of the view can smear. If you don't like the look, pick another setting. If your VR software's smoothing is off, the mod notices after 15 seconds and switches to "Only when fps drops" for that session.
+- Your head moves the game's own camera, and the field of view is widened to your headset's.
+- Built-in first person, decoupled pitch (you look up and down with your head) and a horizon lock in combat.
+- Cutscene cuts are plain cuts by default; a blend or dim transition can be turned on (**Cutscenes** tab: off, blend or dim).
+- Menus and videos on a flat virtual screen; loading screens in 3D.
+- Shadows across the whole view, no depth-of-field blur, intro videos skipped.
+- A frame cap at the headset's refresh rate and a short GPU queue for low lag.
+- Safe with Cheat Engine's speed hack at any speed.
 
 ---
 
-- **Real 3D with head tracking.** Your head moves the game's own camera, so the game draws everything you look at, with no pop-in.
-- **Full field of view,** with a soft, blurred fill at the very edges and auto zoom in narrow cutscene shots.
-- **Shadows across the whole view** (Brotherhood, Revelations) and **no depth-of-field blur**.
-- **Built-in first person** (`End`), with adjustable eye height and position.
-- **Decoupled pitch:** the camera stays level and you look up and down with your head (less motion sickness).
-- **Max draw distance and detail, 4096 shadows, intro videos skipped.**
-- **Smooth frame pacing:** a frame cap at your headset's refresh rate, a short GPU queue for low lag, and no Windows throttling.
-- **Menus and videos** on a flat virtual screen.
-- **Safe with speed hacks:** they change only the game, never the VR timing.
+## 🧰 VR panel tabs
+
+**View** (VR mode, VR resolution, frame limit, sharpening, reporting) · **Camera** (first person, pitch, horizon lock) · **HUD** · **Cutscenes** · **Graphics** (draw distance, shadows, picture shape) · **Screen** (flat screen, panel) · **Advanced** · **Hotkeys**
+
+Each option's help text shows its default. Settings are saved in `ac2vr_config.txt`, `acbvr_config.txt` or `acrvr_config.txt` next to the game exe; delete the file to get the defaults back.
 
 ---
 
-## 🧰 VR panel (`Insert` / `L3 + R3`)
+The panel is red in all three games, with each game's own tint, font and faint background motif (`panel_pattern = false` turns the motif off). `panel_theme = classic` in the config brings back the red look; `panel_accent = RRGGBB` sets your own colour; a `menu_font.ttf` next to the game exe sets your own font.
 
-| Tab | What's there |
-|---|---|
-| **View** | Stereo (VR mode: true stereo (default), stereo 3D, head-tracked, flat screen; stereo method; world scale; positional tracking) · Performance (resolution source, render resolution, frame limit, headset smoothing, GPU frames ahead, headset refresh rate) · Recenter · Picture edges · Reporting a problem (mark an issue in the log, make a report folder) |
-| **Camera** | Camera (decoupled pitch, horizon lock) · Camera offset · First person (on/off, start in first person, eye height, offsets) |
-| **HUD** | HUD size · HUD position |
-| **Cutscenes** | Camera cuts (dim amount and time, both eyes switching together, preview) · Cut detection · Effects (depth of field) |
-| **Graphics** | Picture shape (aspect ratio) · Detail (draw distance, shadows, letterbox) |
-| **Screen** | Flat screen · This panel (size, opacity, mouse speed) · Screenshots · Start-up |
-| **Advanced** | Picture and culling (incl. true stereo wider near culling, off by default) · Head tracking |
-| **Hotkeys** | Every function you can bind to a key or controller button (always the last tab) |
+## ❓ Problems
 
-Each option's help text ends with its default. Options that only apply to one mode are shown only in that mode.
-
-Settings are saved in the config file next to the game exe (`ac2vr_config.txt`, `acbvr_config.txt` or `acrvr_config.txt`). Delete that file to get the defaults back.
-
----
-
-## ❓ Problems?
-
-- **No picture in the headset:** start your VR software before the game, and make sure it is the active OpenXR runtime.
-- **Low fps or stutter:** lower **View > Render resolution** (0.8 helps a lot), or switch **View > VR mode** to Stereo 3D (half the GPU work of true stereo).
-- **Jumps, climbing or timed missions act up:** these games were built for 60 fps, and in VR they run at your headset's refresh rate. Set the headset to a lower refresh rate in your VR software (72, 80 or 90 Hz).
-- **Xbox controller shows numbered buttons or the triggers do nothing (Brotherhood, Revelations):** these games only treat a controller as an Xbox controller if their own old check recognises it, and that check misses Xbox controllers on Bluetooth. The mod fixes the check (`xbox_controller_fix = true`). The games look for controllers only when they start, so connect the controller first. If the game still uses keyboard and mouse, choose the controller in the game's controls options.
-- **Revelations: the picture shakes or flickers on Windows 10 / 11:** a known problem with the game itself. Ubisoft's fix is to rename `systemdetection.dll` in the game folder (to `systemdetection_0.dll`, say).
-- **Anything else:** the mod writes a log next to the game (`ac2vr.log`, `acbvr.log` or `acrvr.log`). Send it with your report. Every 10 seconds it records fps, frame times, hitches and what limits the frame rate, and every long frame gets a line saying where the time went.
+- **No picture in the headset:** start your VR software before the game and make sure it is the active OpenXR runtime.
+- **The game crashes at start:** turn on **Advanced > Safe mode** (`safe_mode = true`). Engine patches stay off; VR still works.
+- **Low fps or judder:** lower **View > VR resolution** and press APPLY, or use **Stereo 3D**. In Revelations leave **Graphics > Max draw distance** off (the default there).
+- **Hitches on Intel 12th gen or newer:** `cpu_cores = auto` keeps the game on the P-cores. The default is `all` (Windows decides), which played smoother in the Revelations logs.
+- **Jumps, climbing or timed missions act up:** the games were built for 60 fps. Set the headset to 72, 80 or 90 Hz.
+- **Xbox controller on Bluetooth not recognised (Brotherhood, Revelations):** the mod fixes the games' check. Connect the controller before starting the game.
+- **Revelations shakes or flickers on Windows 10 / 11:** a known problem with the game itself. Rename `systemdetection.dll` in the game folder (to `systemdetection_0.dll`, say).
 
 ---
 
 ## 🏗️ Building
 
-Each game folder's `source` folder holds the full source. Build with MinGW-w64:
-
-- `scripts/build.sh` builds AC II, `GAME=acb scripts/build.sh` builds Brotherhood, `GAME=acr scripts/build.sh` builds Revelations.
-- `OPENXR_SDK=<OpenXR-SDK source> scripts/build_host.sh` builds `XrBridgeHost_smooth.exe`.
-
-Technical details are in `NOTES.md`, and the history is in `CHANGELOG.txt`.
-
----
+The `source` package holds the full source. Build with MinGW-w64: `scripts/build.sh` (AC II), `GAME=acb scripts/build.sh`, `GAME=acr scripts/build.sh`; `OPENXR_SDK=<OpenXR-SDK source> scripts/build_host.sh` builds the host. Details are in `NOTES.md`, history in `CHANGELOG.txt`.
 
 ## 🙏 Credits
 
 | Who | What |
 |---|---|
-| **mark-mon** | VR framework these mods are built on: XrBridge OpenXR host, vrkit VR panel, proxy loader |
-| **HenryPDT** | AC-Definitive: game structures, camera and player data, FPS unlock site, Brotherhood intro skip |
+| **mark-mon** | VR framework: XrBridge OpenXR host, vrkit VR panel, proxy loader |
+| **HenryPDT** | AC-Definitive: game structures, camera and player data, Brotherhood intro skip |
 | **Paul44** | AC II Cheat Engine table: player and camera pointer chains |
 | **RototRobot** | Tomb Raider: Legend VR: head pose on the engine camera, culling research |
 | **junglejuz** | Batman Arkham VR mods: first-person camera placement and lean clamp idea |
-| **praydog / UEVR** | The synchronized-sequential AER idea that started the same-tick work |
+| **praydog / UEVR** | The synchronized-sequential AER idea behind same-tick stereo |
 | **ACR-3D-6DOF** | Confirmed the camera field of view in Revelations |
 | **Tsuda Kageyu** | MinHook (BSD 2-Clause) |
 | **Omar Cornut** | Dear ImGui (MIT) |
